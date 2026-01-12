@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKR Verification | Ohio Heights Holdings Group Limited</title>
+
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ================= BASE ================= */
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: Arial, sans-serif;
+    background: #111827;
+    color: #f1c644;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1; 
+    width: 90%;
+    max-width: 900px;
+    margin: 120px auto 40px;
+    padding: 0 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* ================= HEADER ================= */
+header {
+    background: #111827;
+    padding: 15px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.header-container {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.header-container img {
+    width: 45px;
+}
+
+/* ================= VERIFY BOX ================= */
+.verify-box {
+    background: #0f172a;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.verify-box p {
+    max-width: 420px;   /* SAME width as input */
+    margin: 0 auto 12px auto;
+}
+
+.verify-box input {
+    width: 100%;
+    max-width: 420px;
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 6px;
+    border: none;
+    margin: 0 auto 15px auto;
+    display: block;
+}
+
+.verify-box button {
+    width: 100%;
+    max-width: 220px;
+    padding: 12px;
+    font-size: 15px;
+    background: #f1c644;
+    color: #111827;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 0 auto;
+    display: block;
+}
+
+.verify-box button:hover {
+    background: #d1b100;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #f1c644;
+    color: #111827;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.btn:hover {
+    background-color: #d1b100;
+    color: #fff;
+}
+
+/* ================= RESULT ================= */
+.result {
+    display: none;
+    background: #020617;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.result.success {
+    border: 1px solid #16a34a;
+}
+
+.result.error {
+    border: 1px solid #dc2626;
+    color: #fecaca;
+}
+
+.status {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* ================= TABLE ================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #1f2937;
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: #111827;
+    padding: 30px 0 15px;
+    margin-top: auto;
+}
+
+.footer-bottom {
+    text-align: center;
+    font-size: 14px;
+    color: #94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-container">
+        <img src="logo.png" alt="Logo">
+        Ohio Heights Holdings Group Limited
+    </div>
+</header>
+
+<main>
+
+<h1>Secure Storage Verification (SKR)</h1>
+
+<div class="verify-box">
+    <p>Enter your SKR Tracking Code to verify this consignment.</p>
+    <input type="text" id="trackingInput" placeholder="Example: SKR-9F3A-72KD-Q81M">
+    <button onclick="verifyTracking()">Verify Consignment</button>
+</div>
+
+<div id="resultBox" class="result"></div>
+
+</main>
+
+<footer>
+    <div class="footer-bottom">
+        © 2026 Ohio Heights Holdings Group Limited. All rights reserved.
+    </div>
+</footer>
+
+<script>
+/* ================= STATIC SKR REGISTRY ================= */
+const registry = {
+    "SKR-9F3A-72KD-Q81M": {
+        commodity: "Refined Gold",
+        weight: "20 KGS",
+        origin: "Nairobi, Kenya",
+        destination: "Designated Refinery",
+        date: "08 August 2025",
+        status: "Stored"
+    },
+    "SKR-2B7L-91XQ-M53K": {
+        commodity: "Gold Doré",
+        weight: "15 KGS",
+        origin: "Kisumu, Kenya",
+        destination: "Accredited Refinery",
+        date: "20 January 2026",
+        status: "Stored"
+    }
+};
+
+/* ================= VERIFICATION LOGIC ================= */
+function verifyTracking() {
+    const code = document.getElementById("trackingInput").value.trim().toUpperCase();
+    const result = document.getElementById("resultBox");
+
+    result.style.display = "block";
+
+    if (!code.startsWith("SKR-") || code.length < 10) {
+        result.className = "result error";
+        result.innerHTML = "<strong>Invalid tracking code format.</strong>";
+        return;
+    }
+
+    const record = registry[code];
+
+    if (!record) {
+        result.className = "result error";
+        result.innerHTML = "<strong>This tracking number is not registered in the SKR system.</strong>";
+        return;
+    }
+
+    result.className = "result success";
+    result.innerHTML = `
+        <div class="status">✔ VERIFIED CONSIGNMENT</div>
+        <table>
+            <tr><td><strong>Tracking Code</strong></td><td>${code}</td></tr>
+            <tr><td><strong>Commodity</strong></td><td>${record.commodity}</td></tr>
+            <tr><td><strong>Weight</strong></td><td>${record.weight}</td></tr>
+            <tr><td><strong>Origin</strong></td><td>${record.origin}</td></tr>
+            <tr><td><strong>Destination</strong></td><td>${record.destination}</td></tr>
+            <tr><td><strong>Date Registered</strong></td><td>${record.date}</td></tr>
+            <tr><td><strong>Status</strong></td><td>${record.status}</td></tr>
+        </table>
+        <a class="btn" href="https://maps.app.goo.gl/1h4azKhrnW4vpi9Z6" target="_blank">
+            📍 Open Storage Location
+        </a>
+        <p style="margin-top:15px;font-size:14px;color:#9ca3af;">
+            This verification confirms that the above consignment is officially registered
+            in the Secure Storage Registry (SKR) system.
+        </p>
+    `;
+}
+
+/* ================= QR AUTO-VERIFY ================= */
+const params = new URLSearchParams(window.location.search);
+const qrCode = params.get("code");
+
+if (qrCode) {
+    document.getElementById("trackingInput").value = qrCode;
+    verifyTracking();
+}
+</script>
+
+</body>
+</html>
